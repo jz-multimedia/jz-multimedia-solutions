@@ -1,4 +1,9 @@
+robots.txt
+──────────────────────────────
+
 User-agent: *
 Allow: /
 
 Sitemap: https://jzmultimedia.com/sitemap.xml
+
+──────────────────────────────
