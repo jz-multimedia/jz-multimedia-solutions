@@ -1,0 +1,87 @@
+/* JZ Multimedia — creative platform homepage refresh */
+:root {
+  --jz-violet: #8f78ff;
+  --jz-violet-soft: rgba(143,120,255,.14);
+  --jz-cyan: #8fd7d0;
+  --jz-night: #111116;
+}
+.site-header { backdrop-filter: blur(18px); }
+.site-header.is-scrolled { box-shadow: 0 12px 40px rgba(0,0,0,.09); }
+.nav-desktop a.active, .nav-desktop a:hover { color: var(--brass); }
+.hero { isolation:isolate; }
+.hero::before {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background: radial-gradient(ellipse at 76% 36%, rgba(143,120,255,.19), transparent 36%),
+              radial-gradient(ellipse at 18% 80%, rgba(201,168,104,.10), transparent 35%);
+}
+.hero h1 { max-width: 920px; letter-spacing:-.045em; }
+.hero h1 em { color:var(--brass-light); font-style:italic; }
+.hero-sub { max-width:650px; }
+.hero .btn-primary { box-shadow:0 12px 32px rgba(163,128,59,.2); }
+.studio-preview {
+  position:relative; overflow:hidden; padding:112px 0 104px;
+  color:var(--paper-on-noir); background:
+    radial-gradient(ellipse at 92% 10%, rgba(143,120,255,.15), transparent 34%),
+    linear-gradient(145deg,#111116 0%,#191820 52%,#111116 100%);
+}
+.studio-preview::after {
+  content:""; position:absolute; width:480px; height:480px; right:-220px; bottom:-260px;
+  border:1px solid rgba(201,168,104,.2); border-radius:50%; pointer-events:none;
+  box-shadow:0 0 0 42px rgba(201,168,104,.025),0 0 0 84px rgba(201,168,104,.02);
+}
+.studio-heading {
+  display:flex; justify-content:space-between; align-items:flex-end; gap:48px;
+  margin-bottom:52px; position:relative; z-index:1;
+}
+.studio-heading .kicker { color:var(--brass-light); display:block; margin-bottom:14px; }
+.studio-heading .section-title { color:var(--paper-on-noir); max-width:17ch; margin:0; }
+.studio-heading .section-lede { color:rgba(243,242,236,.67); max-width:42ch; margin:0 0 4px; }
+.studio-grid {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px;
+  position:relative; z-index:1;
+}
+.studio-card {
+  min-height:300px; padding:28px 25px 24px; display:flex; flex-direction:column;
+  border:1px solid rgba(243,242,236,.13); border-radius:5px;
+  background:linear-gradient(155deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+  transition:transform .35s cubic-bezier(.22,.68,0,1),border-color .35s,background .35s;
+}
+.studio-card:hover {
+  transform:translateY(-7px); border-color:rgba(201,168,104,.62);
+  background:linear-gradient(155deg,rgba(143,120,255,.13),rgba(255,255,255,.035));
+}
+.studio-card-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:35px; }
+.studio-symbol {
+  width:48px; height:48px; display:grid; place-items:center; border-radius:12px;
+  color:var(--brass-light); background:rgba(201,168,104,.12); font-size:1.65rem;
+}
+.studio-index { font:700 .65rem var(--font-head); letter-spacing:.13em; color:rgba(243,242,236,.43); }
+.studio-card h3 { color:var(--paper-on-noir); font:600 1.25rem var(--font-head); margin:0 0 12px; }
+.studio-card p { color:rgba(243,242,236,.64); font-size:.88rem; line-height:1.7; margin:0 0 25px; }
+.studio-card a {
+  display:flex; justify-content:space-between; align-items:center; margin-top:auto;
+  padding-top:15px; border-top:1px solid rgba(243,242,236,.12);
+  color:var(--brass-light); font:700 .75rem var(--font-head); letter-spacing:.04em;
+}
+.studio-card a span { font-size:1rem; transition:transform .25s; }
+.studio-card a:hover span { transform:translate(3px,-3px); }
+.studio-footnote {
+  display:flex; align-items:center; gap:10px; margin-top:28px; position:relative; z-index:1;
+  color:rgba(243,242,236,.46); font:600 .7rem var(--font-head); letter-spacing:.1em; text-transform:uppercase;
+}
+.studio-pulse { width:7px; height:7px; border-radius:50%; background:#8fd7d0; box-shadow:0 0 14px rgba(143,215,208,.7); }
+@media (max-width:1000px) {
+  .studio-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .studio-heading { align-items:flex-start; flex-direction:column; gap:20px; }
+}
+@media (max-width:600px) {
+  .studio-preview { padding:78px 0 72px; }
+  .studio-grid { grid-template-columns:1fr; }
+  .studio-card { min-height:250px; }
+  .studio-card-top { margin-bottom:25px; }
+  .hero h1 { font-size:clamp(2.5rem,12vw,4rem); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .studio-card,.studio-card a span { transition:none; }
+  .studio-card:hover { transform:none; }
+}
