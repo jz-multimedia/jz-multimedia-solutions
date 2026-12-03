@@ -45,6 +45,8 @@
       menu.setAttribute('aria-expanded',opened?'true':'false');
     });
   }
+  var initialView=window.location.hash.replace('#','');
+  if(['animation','video','voice','explainer'].indexOf(initialView)!==-1){openView(initialView);}
   document.querySelectorAll('.studio-tile').forEach(function(tile){
     tile.addEventListener('keydown',function(event){
       if(event.key==='Enter'||event.key===' '){event.preventDefault();openView(tile.dataset.open);}
