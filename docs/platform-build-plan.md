@@ -19,7 +19,8 @@ The public site introduces the suite and routes customers into focused studios. 
 ## Current implementation on redesign
 - Replaced the previous dark/gold concept with a responsive minimal JZ Studio Pro marketing experience.
 - Added a dedicated Photo Studio workspace.
-- Photo Studio currently supports local image upload/drop, browser-side brightness/contrast/saturation/blur, grayscale/warm/vivid looks, rotate, flip, zoom, reset and PNG export.
+- Photo Studio supports local image upload/drop, browser-side brightness/contrast/saturation/blur, grayscale/warm/vivid looks, rotate, flip, zoom, reset and PNG export. A first layer stack supports image, centered text and rectangle/circle shape layers, visibility toggles, layer opacity, layer ordering and delete for non-image layers. Basic undo/redo history is included for committed changes.
+- Text and shape layers are currently created at the canvas center; direct canvas selection, drag positioning, resize handles, font controls, vector pen paths and masks are not implemented yet. Undo/redo records committed edits (for example, slider changes after release), not every pointer movement.
 - Images are processed in the browser; the current editor does not upload them to a server.
 - The Photo Studio is a functional first-stage browser editor, not a Photoshop replacement. Layers, masks, selections, pen paths, text layers, crop handles, background removal, cloud projects and AI tools remain future work.
 - The other studio cards are roadmap information, not active editors.
