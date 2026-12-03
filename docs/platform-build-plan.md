@@ -1,47 +1,39 @@
-# JZ Multimedia Platform Build Plan
+# JZ Studio Pro — Product & delivery plan
 
-## Current state
+## Product decisions
+- Product name: **JZ Studio Pro**
+- Visual direction: **minimal, light, professional**
+- First editor: **Photo Studio**
+- Company/brand owner: JZ Multimedia
+- Public site and editor are separate but connected experiences.
 
-The `redesign` branch contains the redesigned public homepage and a browser-based Creative Studio workspace preview. The workspace navigation and screen layouts are present, but generation actions are still preview-only.
+## Product experience
+The public site introduces the suite and routes customers into focused studios. The suite roadmap includes:
+1. Photo Studio — first browser editor.
+2. Vector Studio — vector paths, shapes, typography and layouts.
+3. Video Studio — multitrack video/audio timeline, titles and export.
+4. Motion Studio — keyframes, animation curves and compositing.
+5. AI Creative Studio — provider-backed image/video generation.
+6. Asset Library — reusable assets, templates and project resources.
 
-The current project is a static HTML/CSS/JavaScript website. There is no `package.json`, application server, authentication service, database configuration, or generation worker in this branch yet. A real customer account and saved-project system therefore needs a backend; it cannot be made secure by adding browser-only code.
+## Current implementation on redesign
+- Replaced the previous dark/gold concept with a responsive minimal JZ Studio Pro marketing experience.
+- Added a dedicated Photo Studio workspace.
+- Photo Studio currently supports local image upload/drop, browser-side brightness/contrast/saturation/blur, grayscale/warm/vivid looks, rotate, flip, zoom, reset and PNG export.
+- Images are processed in the browser; the current editor does not upload them to a server.
+- The Photo Studio is a functional first-stage browser editor, not a Photoshop replacement. Layers, masks, selections, pen paths, text layers, crop handles, background removal, cloud projects and AI tools remain future work.
+- The other studio cards are roadmap information, not active editors.
 
-## Product goal
-
-Build JZ Multimedia as a customer-facing creative platform with:
-- Customer registration, sign-in, and account recovery.
-- Private customer projects and saved drafts.
-- Separate workspaces for animation, AI video, voice, and explainers.
-- Secure server-side connections to generation providers.
-- Export history and downloadable finished videos.
-- Paid plans or credits, with payment verification handled on the server.
-- Admin controls for usage, support, and service health.
-
-## Recommended foundation (proposal, not activated)
-
-Use Supabase for managed authentication, Postgres database, and file storage as the initial platform foundation. Keep all privileged keys on the server; never place service-role keys or AI provider secrets in public website JavaScript.
-
-Use a separate server-side API and background job worker for media generation. Long-running video jobs should be queued, tracked, retried safely, and stored in private object storage before a customer receives a download link.
-
-Evaluate an India-compatible payment provider (for example, Razorpay) only after the account, credit, refund, and webhook flows are designed. No paid service, subscription, or API usage should be activated without the owner's explicit approval.
+## Architecture direction
+Keep the existing static HTML/CSS/JavaScript deployment working for the public site and early browser tools. For customer accounts, private cloud projects, sync, shared asset libraries, AI provider secrets, generation queues and payments, introduce a secure server-side backend. Never put privileged keys in browser JavaScript.
 
 ## Delivery stages
+1. **Experience & Photo Studio:** responsive public website, Photo Studio core, accessibility, browser testing.
+2. **Photo depth:** non-destructive layers, crop/selection, text and shape layers, masks, undo/redo, presets and more export formats.
+3. **Project foundation:** account ownership, autosave, private project storage and version history.
+4. **Vector and video:** separate purpose-built workspaces and their own rendering/export pipelines.
+5. **Motion and AI:** keyframe engine, compositing and provider-backed AI jobs with transparent usage/cost controls.
+6. **Commercial launch:** plans, credits, payments, abuse controls, monitoring, privacy/terms review and launch readiness.
 
-1. **Foundation and safety:** confirm hosting/deployment setup, select backend, define data model, and establish development/staging secrets.
-2. **Accounts and projects:** sign-up/sign-in, customer profile, private project list, create/rename/delete project, and autosaved drafts.
-3. **Studio workflows:** connect each workspace to a real job API one capability at a time; show progress, errors, and completed outputs.
-4. **Exports and storage:** private output storage, secure expiring download links, and export history.
-5. **Payments and plans:** plans/credits, server-verified payment webhooks, usage limits, receipts, and refunds.
-6. **Launch readiness:** privacy/terms review, abuse controls, monitoring, backups, and production deployment.
-
-## Decisions that require owner approval
-
-- Backend provider and account ownership.
-- Hosting and any paid infrastructure.
-- AI generation providers and per-use costs.
-- Payment provider, pricing, plans, and credit amounts.
-- Public launch and merging changes into the live branch.
-
-## Working rule
-
-All implementation changes stay on the `redesign` branch and are reviewed in a pull request. Do not merge into `main`, change the live site, create paid subscriptions, or enable paid API usage without explicit approval.
+## Safety / owner approval
+All work remains on the `redesign` branch and in the existing pull request. Do not merge to `main`, change the live website, activate paid services, connect paid AI APIs or introduce pricing without explicit approval.
