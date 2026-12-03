@@ -1,0 +1,1 @@
+(function(){var toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('.topbar nav');if(toggle&&nav){toggle.addEventListener('click',function(){var open=nav.classList.toggle('mobile-open');toggle.setAttribute('aria-expanded',String(open));});}document.querySelectorAll('[data-year]').forEach(function(el){el.textContent=new Date().getFullYear();});})();
