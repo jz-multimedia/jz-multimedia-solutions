@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="JZ Creative Studio workspace preview.">
+  <title>Creative Studio — JZ Multimedia</title>
+  <link rel="icon" href="../assets/logo/jz-logo.png">
+  <link rel="stylesheet" href="../css/studio-app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html"><img src="../assets/logo/jz-logo.png" alt=""><span>JZ <b>STUDIO</b><small>CREATIVE WORKSPACE</small></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Studio navigation">
+        <a class="nav-link active" href="#overview" data-view="overview"><span>◫</span> Overview</a>
+        <a class="nav-link" href="#animation" data-view="animation"><span>✳</span> Animation Studio</a>
+        <a class="nav-link" href="#video" data-view="video"><span>▣</span> AI Video Studio</a>
+        <a class="nav-link" href="#voice" data-view="voice"><span>♫</span> Voice Studio</a>
+        <a class="nav-link" href="#explainer" data-view="explainer"><span>◈</span> Explainer Studio</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="plan-card"><span class="plan-kicker">YOUR PLAN</span><strong>Free preview</strong><p>Explore the workspace concept.</p><a href="../pages/contact.html">Talk to our team ↗</a></div>
+        <a class="back-link" href="../index.html">← Back to JZ Multimedia</a>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <div class="crumb">Workspace <span>/</span> <b id="crumbCurrent">Overview</b></div>
+        <div class="top-actions"><span class="preview-pill"><i></i> PRODUCT PREVIEW</span><div class="avatar" aria-label="Guest account">G</div></div>
+      </header>
+
+      <section class="view active" id="view-overview">
+        <div class="welcome-row"><div><span class="eyebrow">YOUR CREATIVE SPACE</span><h1>Make something <em>remarkable.</em></h1><p>Choose a studio and turn your next idea into a creative project.</p></div><div class="date-chip">JZ MULTIMEDIA · STUDIO</div></div>
+        <div class="hero-panel"><div class="hero-copy"><span class="eyebrow">ONE WORKSPACE. FOUR CREATIVE STUDIOS.</span><h2>Your ideas deserve<br>the right tools.</h2><p>Start with a concept, explore a creative workflow, and bring every part of your project together.</p><button class="btn btn-light" data-open="video">Explore AI Video Studio <span>→</span></button></div><div class="orb-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="orb-core">JZ</div><span class="orbit-label label-a">MOTION</span><span class="orbit-label label-b">VOICE</span><span class="orbit-label label-c">VIDEO</span></div></div>
+
+        <div class="section-title-row"><div><span class="eyebrow">CHOOSE YOUR WORKFLOW</span><h2>Creative studios</h2></div><span class="muted">Four ways to create</span></div>
+        <div class="studio-cards">
+          <button class="studio-tile" data-open="animation"><span class="tile-icon">✳</span><span class="tile-tag">01 · MOTION</span><strong>Animation Studio</strong><p>Animate text, logos and graphic elements with motion-led concepts.</p><span class="tile-link">Open studio <b>↗</b></span></button>
+          <button class="studio-tile" data-open="video"><span class="tile-icon">▣</span><span class="tile-tag">02 · VIDEO</span><strong>AI Video Studio</strong><p>Plan video stories with scripts, scenes, narration and captions.</p><span class="tile-link">Open studio <b>↗</b></span></button>
+          <button class="studio-tile" data-open="voice"><span class="tile-icon">♫</span><span class="tile-tag">03 · AUDIO</span><strong>Voice Studio</strong><p>Explore voiceover, multilingual narration and audio workflows.</p><span class="tile-link">Open studio <b>↗</b></span></button>
+          <button class="studio-tile" data-open="explainer"><span class="tile-icon">◈</span><span class="tile-tag">04 · STORY</span><strong>Explainer Studio</strong><p>Shape complex ideas into clear educational and product explainers.</p><span class="tile-link">Open studio <b>↗</b></span></button>
+        </div>
+
+        <div class="section-title-row recent-heading"><div><span class="eyebrow">YOUR WORKSPACE</span><h2>Recent projects</h2></div><span class="muted">Demo content</span></div>
+        <div class="project-list" id="projectList"><article class="project-row"><span class="project-thumb thumb-purple">✳</span><span class="project-info"><strong>Brand reveal concept</strong><small>Animation · Example project</small></span><span class="project-status">Preview</span><span class="project-date">Sample</span></article><article class="project-row"><span class="project-thumb thumb-cyan">▣</span><span class="project-info"><strong>Product introduction</strong><small>AI Video · Example project</small></span><span class="project-status">Preview</span><span class="project-date">Sample</span></article></div>
+      </section>
+
+      <section class="view studio-workbench" id="view-animation">
+        <div class="workbench-heading"><span class="eyebrow">STUDIO 01 · MOTION DESIGN</span><h1>Animation <em>Studio</em></h1><p>Build a motion concept for animated typography, logos and graphic elements.</p></div>
+        <div class="workbench-grid"><div class="editor-panel"><label for="animationPrompt">DESCRIBE YOUR ANIMATION</label><textarea id="animationPrompt" placeholder="Example: A sleek gold logo reveal with soft particles, cinematic lighting and smooth 3D movement..."></textarea><label>STARTING POINT</label><div class="choice-row"><button class="choice selected">Text animation</button><button class="choice">Logo reveal</button><button class="choice">Motion graphic</button></div><label>VISUAL DIRECTION</label><div class="choice-row"><button class="choice selected">Cinematic</button><button class="choice">Minimal</button><button class="choice">Playful</button></div><button class="btn btn-primary demo-action">Prepare animation <span>→</span></button></div><div class="preview-panel"><div class="preview-stage"><span class="stage-spark">✦</span><div class="stage-word">YOUR<br><em>IDEA</em></div><span class="stage-caption">MOTION PREVIEW</span></div><p class="panel-note">Your animation preview will appear here when generation is connected.</p></div></div>
+      </section>
+
+      <section class="view studio-workbench" id="view-video">
+        <div class="workbench-heading"><span class="eyebrow">STUDIO 02 · VIDEO CREATION</span><h1>AI Video <em>Studio</em></h1><p>Turn a brief into a structured video plan with scenes, narration and captions.</p></div>
+        <div class="workbench-grid"><div class="editor-panel"><label for="videoPrompt">WHAT IS YOUR VIDEO ABOUT?</label><textarea id="videoPrompt" placeholder="Describe your video idea, audience and message..."></textarea><label>VIDEO FORMAT</label><div class="choice-row"><button class="choice selected">16:9 Landscape</button><button class="choice">9:16 Vertical</button><button class="choice">1:1 Square</button></div><label>VIDEO STYLE</label><div class="choice-row"><button class="choice selected">Cinematic</button><button class="choice">Explainer</button><button class="choice">Social media</button></div><button class="btn btn-primary demo-action">Create video plan <span>→</span></button></div><div class="preview-panel"><div class="video-placeholder"><span class="play-mark">▶</span><strong>Your story starts here</strong><small>VIDEO CANVAS · 16:9</small></div><div class="scene-strip"><span>SCENE 01</span><span>SCENE 02</span><span>SCENE 03</span></div><p class="panel-note">A scene-by-scene preview and export tools will be connected in a later build phase.</p></div></div>
+      </section>
+
+      <section class="view studio-workbench" id="view-voice">
+        <div class="workbench-heading"><span class="eyebrow">STUDIO 03 · AUDIO & NARRATION</span><h1>Voice <em>Studio</em></h1><p>Prepare narration and voiceover projects for videos, explainers and digital content.</p></div>
+        <div class="workbench-grid"><div class="editor-panel"><label for="voiceText">YOUR SCRIPT</label><textarea id="voiceText" placeholder="Type or paste the words you want narrated..."></textarea><label>LANGUAGE</label><select class="studio-select"><option>English</option><option>Hindi</option><option>Tamil</option><option>Telugu</option><option>Kannada</option><option>Malayalam</option></select><label>VOICE STYLE</label><div class="choice-row"><button class="choice selected">Warm</button><button class="choice">Professional</button><button class="choice">Energetic</button></div><button class="btn btn-primary demo-action">Prepare voiceover <span>→</span></button></div><div class="preview-panel voice-preview"><div class="waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><strong>Voice preview</strong><p class="panel-note">Audio playback, voice selection and consent-based voice features will be added after the audio service is integrated.</p></div></div>
+      </section>
+
+      <section class="view studio-workbench" id="view-explainer">
+        <div class="workbench-heading"><span class="eyebrow">STUDIO 04 · VISUAL STORYTELLING</span><h1>Explainer <em>Studio</em></h1><p>Organize a topic into a clear, visual story for learning, products or business.</p></div>
+        <div class="workbench-grid"><div class="editor-panel"><label for="explainerPrompt">TOPIC OR CONCEPT</label><textarea id="explainerPrompt" placeholder="What should your explainer teach or communicate?"></textarea><label>INTENDED AUDIENCE</label><div class="choice-row"><button class="choice selected">General</button><button class="choice">Students</button><button class="choice">Customers</button></div><label>STORY FORMAT</label><div class="choice-row"><button class="choice selected">Animated explainer</button><button class="choice">Presentation</button></div><button class="btn btn-primary demo-action">Build story outline <span>→</span></button></div><div class="preview-panel explainer-preview"><div class="story-card"><span>01</span><strong>The big idea</strong><small>Introduce the topic</small></div><div class="story-card offset"><span>02</span><strong>How it works</strong><small>Explain the key steps</small></div><div class="story-card"><span>03</span><strong>What it means</strong><small>End with a clear takeaway</small></div><p class="panel-note">Storyboarding and visual export will be enabled as the explainer workflow is built.</p></div></div>
+      </section>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <footer class="app-footer"><span>JZ MULTIMEDIA · CREATIVE STUDIO</span><span>Workspace concept preview — generation services are not connected yet.</span></footer>
+    </main>
+  </div>
+  <script src="../js/studio-app.js"></script>
+</body>
+</html>
