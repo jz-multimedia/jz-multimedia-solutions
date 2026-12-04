@@ -83,3 +83,5 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 @media(min-width:1500px){.editor-layout{grid-template-columns:72px 370px minmax(0,1fr)}.properties{padding:26px 24px}.canvas-stage{padding:56px}}
 @media(max-width:900px){.editor-layout{grid-template-columns:58px 290px minmax(0,1fr)}}
 @media(max-width:650px){.editor-layout{grid-template-columns:44px minmax(0,1fr)}.layer-panel .layer-actions.secondary{grid-template-columns:repeat(2,minmax(0,1fr))}.canvas-stage{min-height:420px}}
+
+.save-status{font-size:10px;color:#a9a2b8;white-space:nowrap;align-self:center}.save-status:empty{display:none}@media(max-width:650px){.save-status{display:none}}
