@@ -1,0 +1,46 @@
+name: Validate JZ Studio Pro
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [redesign]
+
+permissions:
+  contents: read
+
+jobs:
+  static-checks:
+    name: Static checks (no deployment)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        run: |
+          node --check js/jz-pro.js
+          node --check js/photo-studio.js
+      - name: Verify core page assets and editor controls
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const assert = require('node:assert/strict');
+          const home = fs.readFileSync('index.html', 'utf8');
+          const photo = fs.readFileSync('studio/photo.html', 'utf8');
+          for (const path of ['css/jz-pro.css', 'js/jz-pro.js', 'assets/logo/jz-logo.png', 'studio/photo.html']) {
+            assert.ok(fs.existsSync(path), 'Missing required asset: ' + path);
+          }
+          for (const id of ['primary-navigation', 'main']) {
+            assert.ok(home.includes('id="' + id + '"'), 'Homepage missing #' + id);
+          }
+          for (const id of ['textControls', 'cropX', 'cropY', 'cropW', 'cropH', 'exportW', 'exportH']) {
+            assert.ok(photo.includes('id="' + id + '"'), 'Photo Studio missing #' + id);
+          }
+          assert.ok(photo.includes('js/photo-studio.js'), 'Photo Studio script is not linked');
+          assert.ok(photo.includes('css/photo-studio.css'), 'Photo Studio stylesheet is not linked');
+          console.log('Core files and Photo Studio controls are present.');
+          NODE
