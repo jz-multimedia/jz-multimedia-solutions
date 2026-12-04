@@ -45,7 +45,7 @@ function discardDraftNow(){if(!confirm('Permanently discard the local recovery d
 $('recoverDraft').onclick=restoreDraftNow;$('discardDraft').onclick=discardDraftNow;
 function downloadProject(){if(!loaded)return toast('Choose an image before saving a project.');try{var data=projectSnapshot();var blob=new Blob([JSON.stringify(data)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a'),safeName=(data.name||'jz-studio-project').replace(/[^a-z0-9-_]+/gi,'-').replace(/^-|-$/g,'').toLowerCase()||'jz-studio-project';a.href=url;a.download=safeName+'.jzproject';a.click();setTimeout(function(){URL.revokeObjectURL(url)},1000);saveDraft();toast('Project saved to your device.')}catch(err){toast('Could not save this project. Try exporting the image instead.');}}
 function validProjectData(data){
- if(!data||data.format!=='jz-studio-project'||data.version!==1||typeof data.imageData!=='string'||!/^data:image\\/(png|jpeg|webp);base64,/.test(data.imageData)||data.imageData.length>100000000||!Array.isArray(data.layers)||data.layers.length<1||data.layers.length>200)return false;
+ if(!data||data.format!=='jz-studio-project'||data.version!==1||typeof data.imageData!=='string'||!/^data:image\/(png|jpeg|webp);base64,/.test(data.imageData)||data.imageData.length>100000000||!Array.isArray(data.layers)||data.layers.length<1||data.layers.length>200)return false;
  var ids={},imageCount=0;
  function pointOK(p){return !!p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1&&(!p.in||(Number.isFinite(p.in.x)&&Number.isFinite(p.in.y)))&&(!p.out||(Number.isFinite(p.out.x)&&Number.isFinite(p.out.y)))}
  for(var i=0;i<data.layers.length;i++){
