@@ -51,6 +51,7 @@ canvas.addEventListener('pointerdown',function(e){if(pathEditMode||penDrawing)re
 canvas.addEventListener('pointermove',function(e){if(!pathMoveDrag)return;var r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,dx=x-pathMoveDrag.lastX,dy=y-pathMoveDrag.lastY;pathMoveDrag.layer.points.forEach(function(p){['point','in','out'].forEach(function(k){var q=k==='point'?p:p[k];if(q){q.x=Math.max(0,Math.min(1,q.x+dx));q.y=Math.max(0,Math.min(1,q.y+dy))}})});pathMoveDrag.lastX=x;pathMoveDrag.lastY=y;draw()},true);
 function finishPathMove(){if(!pathMoveDrag)return;pathMoveDrag=null;commit();draw();toast('Vector path moved.')};
 canvas.addEventListener('pointerup',finishPathMove,true);canvas.addEventListener('pointercancel',finishPathMove,true);
+$('duplicatePath').onclick=function(){var l=selected();if(!l||l.type!=='path'||!l.points)return toast('Select a vector path layer first.');var copy=JSON.parse(JSON.stringify(l));copy.id='path-'+Date.now();copy.name=(l.name||'Vector path')+' copy';copy.points.forEach(function(p){['point','in','out'].forEach(function(k){var q=k==='point'?p:p[k];if(q){q.x=Math.max(0,Math.min(1,q.x+.025));q.y=Math.max(0,Math.min(1,q.y+.025))}})});layers.push(copy);selectedId=copy.id;selectedIds=[copy.id];commit();renderLayers();draw();toast('Path duplicated. The original remains unchanged.')};
 $('pathScaleUp').onclick=function(){transformSelectedPath(1.1,0)};
 $('pathScaleDown').onclick=function(){transformSelectedPath(.9,0)};
 $('pathRotateLeft').onclick=function(){transformSelectedPath(1,-5)};
