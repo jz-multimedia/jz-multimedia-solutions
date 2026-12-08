@@ -1,0 +1,23 @@
+{
+  "name": "jz-studio-pro",
+  "private": true,
+  "version": "0.1.0",
+  "description": "JZ Studio Pro web application and API",
+  "workspaces": [
+    "apps/web",
+    "apps/api"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n WEB,API -c cyan,green \"npm:dev:web\" \"npm:dev:api\"",
+    "dev:web": "npm run dev --workspace @jz-studio/web",
+    "dev:api": "npm run dev --workspace @jz-studio/api",
+    "build": "npm run build --workspace @jz-studio/web && npm run typecheck --workspace @jz-studio/api",
+    "typecheck": "npm run typecheck --workspace @jz-studio/web && npm run typecheck --workspace @jz-studio/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
