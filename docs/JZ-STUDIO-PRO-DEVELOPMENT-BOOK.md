@@ -22,7 +22,7 @@ Relevant branches:
 - `main`: existing public-site baseline; do not use as the active development branch.
 - `development`: currently identical to `main` at the time of inspection.
 - `redesign`: contains the JZ Studio Pro homepage and Photo Studio prototype.
-- `jz-studio-pro-foundation`: new working branch created from `redesign` for the next phase.
+- `jz-studio-pro-foundation`: working branch created from `redesign` for the next phase.
 
 Pull request #1, “JZ Studio Pro — minimal platform redesign and Photo Studio”, remains open. It has not been merged or modified as part of this work.
 
@@ -36,7 +36,7 @@ The Photo Studio is a browser-side editing prototype. The inspected implementati
 
 ### Known gaps
 
-The current redesign is not yet a complete subscription-based web application. The following were not found in the inspected redesign files:
+The original redesign was not a complete subscription-based web application. The following were not found in the inspected redesign files:
 - User accounts and Google sign-in.
 - A production backend API.
 - Server-side project ownership and cloud project storage.
@@ -45,8 +45,6 @@ The current redesign is not yet a complete subscription-based web application. T
 - A production video editing/rendering engine.
 
 The existing local project/recovery behavior is not the same as cloud account storage. A concept screen is not proof of a working media engine.
-
-The PR description also records that full browser/device QA has not yet been completed and automated checks are not configured for the PR head.
 
 ## 3. Product and architecture decisions
 
@@ -60,19 +58,16 @@ The PR description also records that full browser/device QA has not yet been com
 7. Treat security, customer project privacy, and subscription enforcement as core requirements.
 8. Maintain this development book as work progresses.
 
-### Architecture proposal — not yet locked
+### Selected foundation stack — 8 December 2026
 
-A sensible target architecture is:
+The user approved this starting stack:
+- **Web frontend:** React + TypeScript + Vite.
+- **Backend API:** Node.js + TypeScript + Fastify.
+- **Database:** PostgreSQL remains a planned selection; it is not connected yet.
+- **Private object storage:** provider not selected or connected.
+- **Media processing workers:** planned for later video/export milestones.
 
-- **Frontend:** a modern component-based web application, with TypeScript.
-- **Backend/API:** server-side application responsible for authentication, authorization, projects, billing state, quotas, and protected operations.
-- **Database:** relational storage for users, projects, plans, entitlements, and application metadata.
-- **Private object storage:** customer media and project assets, accessed through authorized short-lived links.
-- **Background processing:** worker processes and a job queue for expensive exports and media processing.
-- **Billing provider:** subscription checkout and verified payment webhooks.
-- **Monitoring and security:** audit logs, rate limits, backups, error monitoring, upload validation, and security testing.
-
-The exact framework, hosting provider, database, storage provider, authentication provider, and billing provider must be selected before implementation. The list above is a proposal, not a claim that these services have been configured.
+This is a foundation choice, not a claim that hosting, authentication, database, storage, or billing have been configured.
 
 ### Why a backend is needed early
 
@@ -80,7 +75,42 @@ A browser can display the editor and perform local editing, but the server must 
 
 Some editing can remain in the browser. Accounts, cloud ownership, billing state, and protected entitlements cannot safely rely only on browser code.
 
-## 4. Delivery stages
+## 4. Foundation scaffold — 8 December 2026
+
+A new application foundation was added alongside the existing redesign, without replacing the existing root pages or Photo Studio files.
+
+### Files added
+
+- `package.json`: npm workspace root and combined development/build/type-check scripts.
+- `apps/web/package.json`: React web workspace.
+- `apps/web/index.html`: Vite HTML entry.
+- `apps/web/vite.config.ts`: Vite configuration and local `/api` proxy to port 4000.
+- `apps/web/tsconfig.json`: strict TypeScript settings for the frontend.
+- `apps/web/src/main.tsx`: React entry point.
+- `apps/web/src/App.tsx`: initial JZ Studio Pro workspace shell and API status indicator.
+- `apps/web/src/styles.css`: responsive visual styling for the starter shell.
+- `apps/api/package.json`: Fastify API workspace.
+- `apps/api/tsconfig.json`: strict TypeScript settings for the API.
+- `apps/api/src/server.ts`: Fastify server with `GET /api/health`.
+- `README-DEVELOPMENT.md`: local setup and current limitations.
+
+### How the pieces fit together
+
+The browser opens the React app served by Vite on port 5173. During local development, Vite forwards requests under `/api` to the Fastify server on port 4000. The API health route returns a small JSON response so the frontend can show whether the API process is reachable.
+
+The workspace root uses npm workspaces so both applications share one dependency installation. The `dev` script starts both processes together.
+
+### Current status
+
+- **Implemented:** initial React/Vite web shell.
+- **Implemented:** Fastify API bootstrap and health endpoint.
+- **Implemented:** local development scripts and setup guide.
+- **Not yet tested:** dependency installation, TypeScript checks, browser rendering, and end-to-end API proxy behavior. These require running the project in a Node.js environment; no successful test run is recorded in this milestone.
+- **Not implemented:** login, Google authentication, database, cloud storage, project persistence, billing, subscription entitlements, usage limits, production deployment, or media processing.
+
+The new shell is a development starting point, not a production service. Do not store real customer data or secrets in it.
+
+## 5. Delivery stages
 
 1. **Foundation and architecture:** protect the redesign, document the baseline, choose the stack, and scaffold the application.
 2. **Accounts and security:** authentication, sessions, authorization, and account lifecycle.
@@ -93,7 +123,7 @@ Some editing can remain in the browser. Accounts, cloud ownership, billing state
 
 The 5 February 2027 target is ambitious. The realistic target should be a dependable MVP with a secure web foundation and a small number of genuinely working core workflows, not full parity with mature creative suites.
 
-## 5. Status vocabulary
+## 6. Status vocabulary
 
 Use these terms consistently:
 - **Planned:** defined as a goal, not implemented.
@@ -104,20 +134,20 @@ Use these terms consistently:
 
 Do not upgrade a status without evidence.
 
-## 6. First milestone checklist
+## 7. Next checklist
 
 - [x] Inspect the existing repository branches and open PR.
-- [x] Confirm the redesign branch is ahead of the older development baseline.
 - [x] Create a dedicated working branch from `redesign`.
-- [x] Record the baseline and initial architecture proposal in this book.
-- [ ] Review the complete redesign file tree and dependencies.
-- [ ] Select and document the frontend/backend stack.
-- [ ] Define the first application folder structure and API boundaries.
-- [ ] Scaffold the application without deleting the existing Photo Studio.
-- [ ] Add repeatable local development and build instructions.
-- [ ] Add automated checks and a basic test strategy.
+- [x] Record the repository baseline in this book.
+- [x] Select the initial frontend/backend stack.
+- [x] Add the initial web and API workspace scaffold.
+- [x] Add local development instructions.
+- [ ] Install dependencies and run the first build/type-check in a Node.js environment.
+- [ ] Add automated tests and CI checks.
+- [ ] Review the full existing Photo Studio integration boundary.
+- [ ] Design authentication, account, project, and entitlement data boundaries before implementing protected features.
 
-## 7. Change log
+## 8. Change log
 
 ### 8 December 2026 — Project foundation started
 - Rechecked repository branches and PR #1.
@@ -125,4 +155,6 @@ Do not upgrade a status without evidence.
 - Created `jz-studio-pro-foundation` from `redesign`.
 - Left `main`, `development`, `redesign`, and PR #1 unchanged.
 - Added this development book.
-- No application runtime code has been changed in this milestone.
+- Added the React + TypeScript + Vite frontend workspace and Fastify + TypeScript API workspace.
+- Added a starter workspace screen, API health endpoint, npm workspace scripts, and development setup guide.
+- No dependency installation or runtime test has yet been performed; scaffold status is implemented but untested.
